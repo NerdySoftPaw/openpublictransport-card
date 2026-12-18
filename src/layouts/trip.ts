@@ -4,6 +4,7 @@ import { cardStyles } from "../styles";
 import { TripData, TripLeg, CardConfig, HomeAssistant, JourneysResponse } from "../types";
 import { localize } from "../localize";
 import { OPT_PLATFORM } from "../detect";
+import { formatClock, uses12h } from "../format";
 import "../components/transport-icon";
 import "../components/delay-badge";
 
@@ -49,8 +50,9 @@ export class TripLayout extends LitElement {
      while the first was still loading must not be filled in with the first. */
   private _request = 0;
 
+  /** A provider "HH:MM" in the card's clock style (issue #28). */
   private _formatTime(timeStr: string): string {
-    return timeStr || "";
+    return formatClock(timeStr, uses12h(this.hass, this.config), this.hass?.language);
   }
 
   /**
@@ -165,9 +167,9 @@ export class TripLayout extends LitElement {
     return html`
       <div class="trip-header" id=${id ?? nothing}>
         <span class="time-span">
-          <span>${journey.departure}</span>
+          <span>${this._formatTime(journey.departure)}</span>
           <span class="trip-arrow">${ARROW}</span>
-          <span>${journey.arrival}</span>
+          <span>${this._formatTime(journey.arrival)}</span>
         </span>
         <span class="trip-duration">${this._formatDuration(this._journeyMinutes(journey))}</span>
       </div>
