@@ -3,7 +3,7 @@ import { customElement, property, state, query } from "lit/decorators.js";
 import { cardStyles } from "../styles";
 import { Departure, CardConfig, HomeAssistant } from "../types";
 import { localize } from "../localize";
-import { formatCountdown } from "../format";
+import { formatClock, formatCountdown, uses12h } from "../format";
 import "../components/transport-icon";
 import "../components/delay-badge";
 import "../components/info-dialog";
@@ -32,10 +32,12 @@ export class TableLayout extends LitElement {
   }
 
   private _getCurrentTime(): string {
+    const twelveHour = uses12h(this.hass, this.config);
     return new Date().toLocaleTimeString(this.hass?.language || "de-DE", {
-      hour: "2-digit",
+      hour: twelveHour ? "numeric" : "2-digit",
       minute: "2-digit",
       second: "2-digit",
+      hour12: twelveHour,
     });
   }
 
@@ -70,7 +72,7 @@ export class TableLayout extends LitElement {
    * rule written against it has to keep matching.
    */
   private _departureTime(dep: Departure): string {
-    return dep.departure_time || dep.planned_time || "";
+    return formatClock(dep.departure_time || dep.planned_time, uses12h(this.hass, this.config), this.hass?.language);
   }
 
   private _countdown(dep: Departure): string {

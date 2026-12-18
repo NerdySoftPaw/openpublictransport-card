@@ -107,6 +107,11 @@ export interface CardConfig {
   show_disruption_banner: boolean;
   /** A footer line saying how long ago the integration last fetched the data. */
   show_data_age: boolean;
+  /**
+   * Clock style for every time the card shows (issue #28). `auto` follows the
+   * user's Home Assistant profile (Settings → Profile → Time format).
+   */
+  time_format: "auto" | "24h" | "12h";
 }
 
 // Home Assistant types (minimal declarations for type safety)
@@ -130,6 +135,8 @@ export interface HomeAssistant {
   };
   localize: (key: string) => string;
   language: string;
+  // The user's profile settings; time_format is "language" | "system" | "12" | "24".
+  locale?: { language?: string; time_format?: string };
   callService?: (
     domain: string,
     service: string,

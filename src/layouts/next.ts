@@ -3,7 +3,7 @@ import { customElement, property } from "lit/decorators.js";
 import { cardStyles } from "../styles";
 import { Departure, CardConfig, HomeAssistant } from "../types";
 import { localize } from "../localize";
-import { formatCountdown } from "../format";
+import { formatClock, formatCountdown, uses12h } from "../format";
 import "../components/transport-icon";
 import "../components/delay-badge";
 
@@ -158,7 +158,7 @@ export class NextLayout extends LitElement {
         <div class="next-bottom">
           <span class=${countdownClass}>${this._renderCountdown(mins)}</span>
           <span class="time-line">
-            <span class="next-time">${dep.departure_time || dep.planned_time}</span>
+            <span class="next-time">${formatClock(dep.departure_time || dep.planned_time, uses12h(this.hass, this.config), this.hass?.language)}</span>
             ${this.config.show_delay
               ? html`<openpublictransport-delay-badge
                   .delay=${dep.delay}

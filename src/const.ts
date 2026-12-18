@@ -1,6 +1,6 @@
 import { CardConfig } from "./types";
 
-export const CARD_VERSION = "1.12.0";
+export const CARD_VERSION = "1.13.0";
 
 export const DEFAULT_CONFIG: Omit<CardConfig, "entity"> = {
   layout: "table",
@@ -15,6 +15,7 @@ export const DEFAULT_CONFIG: Omit<CardConfig, "entity"> = {
   show_notices: true,
   show_disruption_banner: true,
   show_data_age: false,
+  time_format: "auto",
 };
 
 export const TRANSPORT_ICONS: Record<string, string> = {

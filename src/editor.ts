@@ -106,6 +106,13 @@ export class OpenpublictransportCardEditor extends LitElement {
     this._fireConfigChanged();
   }
 
+  private _timeFormatChanged(ev: Event): void {
+    const value = (ev.target as HTMLSelectElement).value as CardConfig["time_format"];
+    if (!this._config || !value) return;
+    this._config = { ...this._config, time_format: value };
+    this._fireConfigChanged();
+  }
+
   private _maxDeparturesChanged(ev: Event): void {
     if (!this._config) return;
     const target = ev.target as HTMLInputElement;
@@ -163,6 +170,17 @@ export class OpenpublictransportCardEditor extends LitElement {
             <option value="dark" ?selected=${this._config.theme === "dark"}>Dark</option>
             <option value="light" ?selected=${this._config.theme === "light"}>Light</option>
             <option value="ha" ?selected=${this._config.theme === "ha"}>${localize(lang, "theme_ha")}</option>
+          </select>
+        </div>
+
+        <div class="config-row">
+          <label>${localize(lang, "time_format")}</label>
+          <select .value=${this._config.time_format ?? "auto"} @change=${this._timeFormatChanged}>
+            <option value="auto" ?selected=${(this._config.time_format ?? "auto") === "auto"}>
+              ${localize(lang, "time_format_auto")}
+            </option>
+            <option value="24h" ?selected=${this._config.time_format === "24h"}>24h (13:05)</option>
+            <option value="12h" ?selected=${this._config.time_format === "12h"}>12h (1:05 PM)</option>
           </select>
         </div>
 
